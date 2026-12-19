@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>JARVIS | Recruiting Operations</title>
+<style>
+:root{--bg:#0b1117;--panel:#131e27;--panel2:#182630;--line:#2a3b46;--text:#e6edf2;--muted:#91a2ad;--cyan:#8bc7d8;--gold:#c7a76b;--green:#8dc6a6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#203542 0,transparent 40%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 20px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{letter-spacing:.22em;font-size:13px;color:var(--cyan);font-weight:700}.sub{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:5px}.status{font-size:11px;color:var(--green);border:1px solid #365c4b;padding:7px 9px;border-radius:2px}
+main{max-width:850px;margin:auto;padding:18px 15px 90px}.hero{display:grid;grid-template-columns:105px 1fr;gap:17px;align-items:center;padding:20px 2px 24px}
+.core{width:100px;height:100px;border:1px solid #55727e;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#213943 0,#111d25 58%,transparent 60%)}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #55727e;border-radius:50%;inset:8px}.core:after{inset:17px;border-style:dashed;opacity:.7}.core span{font:700 22px Georgia;color:var(--cyan);letter-spacing:.08em}
+h1{font:500 22px Georgia;margin:0 0 6px;letter-spacing:.06em}.muted{color:var(--muted);line-height:1.5;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:16px;border-radius:5px;margin-bottom:12px}.panel h2{font-size:12px;letter-spacing:.16em;color:var(--cyan);font-weight:650;margin:0 0 14px;text-transform:uppercase}
+.metric{font:26px Georgia}.metriclabel{font-size:11px;color:var(--muted);margin-top:5px}
+button,.btn{border:1px solid #48616d;background:#1c303b;color:var(--text);padding:11px 13px;border-radius:3px;font-size:13px;cursor:pointer;display:inline-block;text-decoration:none;text-align:center}
+button.primary{background:#b4d4dc;color:#101820;border-color:#b4d4dc;font-weight:700}button:active,.btn:active{transform:translateY(1px)}button:disabled{opacity:.4}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+input,textarea,select{width:100%;background:#0d171e;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:3px;font:14px -apple-system,sans-serif}textarea{min-height:145px;resize:vertical}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 0 16px}nav button{white-space:nowrap;background:transparent;color:var(--muted)}nav button.active{color:var(--cyan);border-color:var(--cyan)}
+.view{display:none}.view.active{display:block}.notice{border-left:2px solid var(--gold);padding:10px 12px;background:#211f1a;color:#d7c9aa;font-size:12px;line-height:1.5;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+.small{font-size:11px;color:var(--muted)}.pill{font-size:10px;color:var(--gold);border:1px solid #65563c;padding:4px 6px;border-radius:2px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0b1117ee;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:10px;letter-spacing:.08em}
+@media(max-width:540px){.grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:85px 1fr}.core{width:80px;height:80px}.core span{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">STARK INDUSTRIES // PERSONAL SYSTEM</div><div class="sub">J.A.R.V.I.S. — RECRUITING OPERATIONS</div></div><div class="status">LOCAL SYSTEM ONLINE</div></header>
+<main>
+<section class="hero"><div class="core"><span>J.A.</span></div><div><h1>Good evening.</h1><div class="muted">Recruiting command interface.<br>Local workspace active. Gmail authorization is not yet configured.</div></div></section>
+<nav><button class="active" data-view="overview">Overview</button><button data-view="contacts">Coach tracker</button><button data-view="template">Template vault</button><button data-view="compose">Email desk</button></nav>
+<section id="overview" class="view active">
+<div class="grid"><div class="panel"><div class="metric" id="countContacts">0</div><div class="metriclabel">CONTACTS TRACKED</div></div><div class="panel"><div class="metric" id="countDrafts">0</div><div class="metriclabel">DRAFTS PREPARED</div></div></div>
+<div class="panel"><h2>Command center</h2><div class="actions"><button class="primary" onclick="show('compose')">Create an email</button><button onclick="show('contacts')">Open coach tracker</button><button onclick="show('template')">Edit recruiting template</button></div><div class="notice">This version stores your workspace on this device. It does not yet have a secure server or Gmail OAuth connection. No message is sent automatically.</div></div>
+<div class="panel"><h2>System log</h2><div id="log" class="small">System initialized. Awaiting operator input.</div></div>
+</section>
+<section id="contacts" class="view">
+<div class="panel"><h2>Coach contact register</h2><div class="field"><label>School / program</label><input id="school" placeholder="University or college"></div><div class="field"><label>Coach name and role</label><input id="coach" placeholder="Name — Offensive Line Coach"></div><div class="field"><label>Official email</label><input id="email" type="email" placeholder="coach@school.edu"></div><div class="field"><label>Official source URL</label><input id="source" placeholder="Athletics staff directory URL"></div><div class="actions"><button class="primary" onclick="addContact()">Save contact</button></div><div id="contactList"></div></div>
+</section>
+<section id="template" class="view">
+<div class="panel"><h2>Recruiting template vault</h2><div class="field"><label>Subject</label><input id="subject" value="Levi Gierhart | Offensive Line | Class of 2030"></div><div class="field"><label>Message</label><textarea id="body">Good morning Coach [Last name],
+
+My name is Levi Gierhart, and I am an offensive lineman at [High School].
+
+I am interested in [School Name] and would appreciate the opportunity to learn more about your program and what you look for in an offensive-line recruit.
+
+Film: [Film Link]
+
+Thank you for your time,
+Levi Gierhart</textarea></div><div class="actions"><button class="primary" onclick="saveTemplate()">Save template</button><button onclick="resetTemplate()">Restore starter template</button></div><p class="small">Confirm every personal detail and placeholder before using this template.</p></div>
+</section>
+<section id="compose" class="view">
+<div class="panel"><h2>Email preparation desk</h2><div class="field"><label>Recipient email</label><input id="to" type="email" placeholder="coach@school.edu"></div><div class="field"><label>School name</label><input id="schoolName" placeholder="School name"></div><div class="field"><label>Coach last name</label><input id="lastName" placeholder="Last name"></div><div class="field"><label>Subject</label><input id="mailSubject"></div><div class="field"><label>Message</label><textarea id="mailBody"></textarea></div><div class="actions"><button onclick="fillTemplate()">Load saved template</button><button class="primary" onclick="openGmail()">Open Gmail compose</button></div><div class="notice">This opens Gmail's compose screen with the prepared message. It does not send it. Review the recipient and message in Gmail before sending.</div></div>
+</section>
+</main><footer>JARVIS LOCAL WORKSPACE · DATA SAVED IN THIS BROWSER</footer>
+<script>
+const $=id=>document.getElementById(id);
+let contacts=JSON.parse(localStorage.getItem('j_contacts')||'[]');
+let drafts=JSON.parse(localStorage.getItem('j_drafts')||'[]');
+function log(t){$('log').textContent=new Date().toLocaleTimeString()+' — '+t}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='compose')fillTemplate()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+function update(){ $('countContacts').textContent=contacts.length;$('countDrafts').textContent=drafts.length;$('contactList').innerHTML=contacts.map((c,i)=>`<div class="item"><b>${esc(c.school)}</b><div class="small">${esc(c.coach)} · ${esc(c.email)}</div><div class="small">${c.source?'<a style="color:#8bc7d8" href="'+esc(c.source)+'" target="_blank" rel="noopener">Source</a>':'Source not entered'}</div><button style="margin-top:7px" onclick="removeContact(${i})">Remove</button></div>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addContact(){let c={school:$('school').value.trim(),coach:$('coach').value.trim(),email:$('email').value.trim(),source:$('source').value.trim()};if(!c.school||!c.coach||!c.email){alert('Enter the school, coach, and email.');return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)){alert('Check the email address.');return}contacts.push(c);localStorage.setItem('j_contacts',JSON.stringify(contacts));['school','coach','email','source'].forEach(x=>$(x).value='');update();log('Contact added to local register.')}
+function removeContact(i){contacts.splice(i,1);localStorage.setItem('j_contacts',JSON.stringify(contacts));update();log('Contact removed.')}
+function saveTemplate(){localStorage.setItem('j_subject',$('subject').value);localStorage.setItem('j_body',$('body').value);log('Recruiting template saved on this device.');alert('Template saved on this device.')}
+function resetTemplate(){if(!confirm('Restore the starter template?'))return;$('subject').value='Levi Gierhart | Offensive Line | Class of 2030';$('body').value='Good morning Coach [Last name],\\n\\nMy name is Levi Gierhart, and I am an offensive lineman at [High School].\\n\\nI am interested in [School Name] and would appreciate the opportunity to learn more about your program and what you look for in an offensive-line recruit.\\n\\nFilm: [Film Link]\\n\\nThank you for your time,\\nLevi Gierhart';saveTemplate()}
+function fillTemplate(){ $('subject').value=localStorage.getItem('j_subject')||$('subject').value;$('body').value=localStorage.getItem('j_body')||$('body').value;let school=$('schoolName').value,last=$('lastName').value;$('mailSubject').value=$('subject').value.replaceAll('[School Name]',school);$('mailBody').value=$('body').value.replaceAll('[School Name]',school).replaceAll('[Last name]',last)}
+function openGmail(){let to=$('to').value.trim(),subject=$('mailSubject').value,body=$('mailBody').value;if(!to||!subject||!body){alert('Enter a recipient and load/complete the message first.');return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){alert('Enter one valid recipient email.');return}drafts.push({to,subject,created:new Date().toISOString()});localStorage.setItem('j_drafts',JSON.stringify(drafts));update();log('Opening Gmail compose. Message remains unsent.');let url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);window.location.href=url}
+try{$('subject').value=localStorage.getItem('j_subject')||$('subject').value;$('body').value=localStorage.getItem('j_body')||$('body').value}catch(e){}
+update();
+</script></body></html>
